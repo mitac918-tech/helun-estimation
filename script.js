@@ -194,32 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
             calcWarning.style.display = 'none';
         }
 
-        // 動態生成複製內容 & 更新 LINE 按鈕點擊行為
-        calculatorLineBtn.setAttribute('data-summary', 
-            `【合綸工程顧問 - 線上試算結果】\n` +
-            `委託項目：${serviceName}\n` +
-            `服務單價：${priceText}\n` +
-            `建案規模：${scaleText}\n` +
-            `預估服務費用約：NT$ ${totalCost.toLocaleString()} 元` + (warningText ? `\n${warningText}` : '') + `\n` +
-            `* 實際費用以胡小姐評估圖面後正式報價為準。`
-        );
     }
-
-    // LINE 按鈕點擊：複製結果至剪貼簿，然後開啟 LINE 連結
-    calculatorLineBtn.addEventListener('click', (e) => {
-        const summaryText = calculatorLineBtn.getAttribute('data-summary');
-        
-        if (summaryText) {
-            // 嘗試複製至剪貼簿
-            navigator.clipboard.writeText(summaryText)
-                .then(() => {
-                    showToast('✅ 已為您複製估算結果！\n加入 LINE 好友後，可直接貼上訊息傳送給我們諮詢。');
-                })
-                .catch(err => {
-                    console.error('複製失敗:', err);
-                });
-        }
-    });
 
     // 提示 Toast 元件
     function showToast(message) {
