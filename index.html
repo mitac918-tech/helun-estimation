@@ -94,7 +94,7 @@
     <header class="main-header">
         <div class="container header-container">
             <a href="#" class="logo-area">
-                <img src="assets/logo.jpg" alt="合綸工程顧問 Logo" class="header-logo">
+                <img src="assets/logo.png" alt="合綸工程顧問 Logo" class="header-logo">
                 <div class="logo-text">
                     <span class="logo-title">合綸工程</span>
                     <span class="logo-subtitle">顧問股份有限公司</span>
@@ -366,34 +366,34 @@
                         <div id="buildingInputGroup" class="form-group-row">
                             <div class="form-group half">
                                 <label for="calcPing">2. 輸入總樓地板面積 (坪)</label>
-                                <input type="number" id="calcPing" class="form-control" placeholder="請輸入坪數" min="1" value="100">
+                                <input type="number" id="calcPing" class="form-control" placeholder="請輸入坪數" min="1">
                             </div>
                             <div class="form-group half">
                                 <label for="calcM2">總樓地板面積 (平方公尺 M²)</label>
-                                <input type="number" id="calcM2" class="form-control" placeholder="對應平方公尺" min="1" value="330.58">
+                                <input type="number" id="calcM2" class="form-control" placeholder="對應平方公尺" min="1">
                             </div>
                         </div>
                         
                         <!-- Step 2: Input Household (For Townhouse) -->
                         <div id="townhouseInputGroup" class="form-group" style="display: none;">
                             <label for="calcHouse">2. 輸入透天戶數 (戶)</label>
-                            <input type="number" id="calcHouse" class="form-control" placeholder="請輸入戶數" min="1" value="1">
+                            <input type="number" id="calcHouse" class="form-control" placeholder="請輸入戶數" min="1">
                         </div>
                         
                         <!-- Calculation Results Output -->
                         <div class="calculation-result">
                             <div class="result-row">
                                 <span class="result-label">服務單價：</span>
-                                <span class="result-value" id="resPrice">7 元 / M²</span>
+                                <span class="result-value" id="resPrice">7 元 / 平方公尺</span>
                             </div>
                             <div class="result-row">
                                 <span class="result-label">計費規模：</span>
-                                <span class="result-value" id="resSize">330.58 M²</span>
+                                <span class="result-value" id="resSize">0 平方公尺</span>
                             </div>
                             <div class="divider"></div>
                             <div class="result-row total">
                                 <span class="result-label">預估服務費用：</span>
-                                <span class="result-value text-gold" id="resTotal">NT$ 2,314</span>
+                                <span class="result-value text-gold" id="resTotal">NT$ 0</span>
                             </div>
                             <div id="calcWarning" style="display: none; color: #ff4d4f; font-size: 0.85rem; margin-top: 10px; font-weight: 500; text-align: right;">⚠️ 低於基本收費標準，詳細費用依報價為主</div>
                         </div>
@@ -503,7 +503,7 @@
                     <div class="business-card">
                         <div class="card-inner-glow"></div>
                         <div class="card-left">
-                            <img src="assets/logo.jpg" alt="合綸工程 Logo" class="card-logo">
+                            <img src="assets/logo.png" alt="合綸工程 Logo" class="card-logo">
                             <span class="card-company-en">HeLun</span>
                             <span class="card-subtitle-en">Engineering Consultants Co., Ltd.</span>
                         </div>
@@ -556,7 +556,7 @@
                             <p class="channel-desc">推薦使用 LINE 洽詢。您可以將您的 CAD 圖檔或 PDF 壓縮成壓縮檔，在此直接傳送給我們，溝通效率最高。</p>
                             <a href="https://line.me/ti/p/~HL.EST" target="_blank" class="btn btn-line btn-block">
                                 <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 5.48 2 9.78c0 2.42 1.41 4.56 3.61 5.92-.17.57-.61 2.07-.7 2.39-.11.4.15.39.31.28.12-.08 1.95-1.32 2.73-1.89C8.94 16.79 9.94 17 12 17c5.48 0 10-3.48 10-7.78S17.52 2 12 2zm4.72 9.07c-.18-.04-1.07-.53-1.24-.59-.16-.06-.29-.09-.41.09-.12.18-.47.59-.57.7-.1.11-.21.12-.39.03-.18-.09-.76-.28-1.45-.89-.54-.48-.9-1.07-.99-1.25-.1-.18-.01-.27.08-.36.08-.08.18-.21.27-.31.09-.1.12-.17.18-.29.06-.12.03-.23-.01-.32-.04-.09-.41-.99-.56-1.35-.15-.35-.3-.3-.41-.31H9.9c-.13 0-.34.05-.52.24-.18.19-.69.67-.69 1.63 0 .96.7 1.89.8 2.03.1.13 1.38 2.11 3.35 2.96.47.2 1.01.27 1.37.22.4-.06 1.24-.51 1.41-1.01.17-.5.17-.93.12-1.01-.05-.09-.18-.14-.37-.18z"/></svg>
-                                點擊加入 LINE 好友 (ID: HL.EST)
+                                <span style="display: inline-block; text-align: center; line-height: 1.3; font-size: 0.95rem;">點擊加入 LINE 好友<br><span style="font-size: 0.85em; opacity: 0.95;">(ID: HL.EST)</span></span>
                             </a>
                             <div class="action-row">
                                 <a href="tel:0967286001" class="btn btn-secondary half">
@@ -580,7 +580,7 @@
         <div class="container footer-container">
             <div class="footer-brand">
                 <div class="footer-logo-area">
-                    <img src="assets/logo.jpg" alt="合綸工程顧問 Logo" class="footer-logo">
+                    <img src="assets/logo.png" alt="合綸工程顧問 Logo" class="footer-logo">
                     <span class="footer-company">合綸工程顧問股份有限公司</span>
                 </div>
                 <p class="footer-brand-desc">提供全台灣最高品質、最嚴格精細的營建工程數量估算與預算分析服務。為您省下不必要的材料耗損，達成最優建造成本控制。</p>

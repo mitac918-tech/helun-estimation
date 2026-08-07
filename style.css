@@ -224,8 +224,10 @@ section {
     height: 50px;
     width: 50px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: contain;
+    background-color: #ffffff;
     border: 2px solid var(--primary-color);
+    padding: 4px;
     box-shadow: var(--shadow-sm);
 }
 
@@ -1098,7 +1100,7 @@ select.form-control option {
     bottom: -10%;
     width: 350px;
     height: 350px;
-    background-image: url('assets/logo.jpg');
+    background-image: url('assets/logo.png');
     background-size: cover;
     background-position: center;
     opacity: 0.04;
@@ -1117,11 +1119,8 @@ select.form-control option {
 .card-logo {
     width: 85px;
     height: 85px;
-    border-radius: 50%;
-    border: 3px solid #ffffff;
-    box-shadow: var(--shadow-sm);
+    object-fit: contain;
     margin-bottom: 16px;
-    background-color: #ffffff;
 }
 
 .card-company-en {
