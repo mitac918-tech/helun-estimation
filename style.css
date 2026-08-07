@@ -1,0 +1,1697 @@
+/* ==========================================================================
+   合綸工程顧問股份有限公司 - 官方網站樣式表
+   設計風格：現代建築美學、沙灘金與深炭灰、精緻微光澤(Glassmorphism)
+   ========================================================================== */
+
+/* 1. 全域變數與重設 */
+:root {
+    --primary-color: #c4a468;       /* 皇家金/沙灘金 */
+    --primary-hover: #b39255;       /* 深金 */
+    --primary-light: #faf7f0;       /* 暖白金 */
+    --primary-glow: rgba(196, 164, 104, 0.3);
+    
+    --secondary-color: #2c3539;     /* 岩石灰/深炭灰 */
+    --secondary-dark: #1a2022;      /* 極深炭灰 */
+    --secondary-light: #485359;     /* 中灰 */
+    
+    --text-color: #2d3134;          /* 深灰黑文字 */
+    --text-light: #60686d;          /* 說明文字 */
+    --bg-light: #f4f2e9;            /* 溫暖奶白底色 */
+    --bg-card: #ffffff;             /* 純白卡片底色 */
+    --bg-contrast: #f5f4f0;         /* 淺灰底色 */
+    
+    --line-color: #25d366;          /* LINE 品牌綠色 */
+    
+    --border-color: #e5e2d9;
+    --border-radius: 20px;
+    --border-radius-sm: 12px;
+    
+    --shadow-sm: 0 4px 6px rgba(44, 53, 57, 0.05);
+    --shadow-md: 0 10px 20px rgba(44, 53, 57, 0.08);
+    --shadow-lg: 0 20px 40px rgba(44, 53, 57, 0.12);
+    
+    --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --container-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Noto Sans TC', 'Montserrat', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-gold {
+    color: var(--primary-color) !important;
+}
+
+/* 2. 共用區段元件 */
+section {
+    padding: 90px 0;
+}
+
+.section-header {
+    margin-bottom: 55px;
+    position: relative;
+}
+
+.section-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.divider {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 0 auto 20px;
+    border-radius: 2px;
+}
+
+.section-desc {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
+/* 按鈕樣式 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 8px 20px var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-line {
+    background-color: var(--line-color);
+    color: #ffffff;
+}
+
+.btn-line:hover {
+    background-color: #20b855;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* 3. 導覽列 (Header & Navbar) */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(253, 252, 247, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 164, 104, 0.15);
+    transition: var(--transition);
+}
+
+.main-header.scrolled {
+    padding: 8px 0;
+    background: #fdfcf7;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    letter-spacing: 1px;
+}
+
+.logo-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+    margin-top: -2px;
+}
+
+/* 導覽選單 */
+.nav-menu ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-btn {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-btn:hover {
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 12px var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+/* 行動版漢堡按鈕 */
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+.mobile-menu-btn .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* 4. 英雄區 (Hero Section) */
+.hero-section {
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    background-image: url('assets/hero_background.jpg');
+    background-size: cover;
+    background-position: right center;
+    padding-top: 140px;
+    padding-bottom: 80px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(26, 32, 34, 0.92) 30%, rgba(196, 164, 104, 0.35) 100%);
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-badge {
+    background-color: rgba(196, 164, 104, 0.25);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 24px;
+    backdrop-filter: blur(5px);
+}
+
+.hero-title {
+    font-size: 3.25rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+.hero-title .highlight {
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 40px;
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* 5. 關於我們區段 (About Section) */
+.about-section {
+    background-color: var(--bg-light);
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 -15px 30px rgba(26, 32, 34, 0.06);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.about-card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 40px 30px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: transparent;
+    transition: var(--transition);
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(196, 164, 104, 0.3);
+}
+
+.about-card:hover::before {
+    background-color: var(--primary-color);
+}
+
+.about-card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.about-card-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.about-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 16px;
+}
+
+.about-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    text-align: justify;
+}
+
+/* 6. 服務與報價區段 (Services & Pricing) */
+.services-section {
+    background-color: var(--bg-contrast);
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 4;
+    box-shadow: 0 -15px 30px rgba(44, 53, 57, 0.04);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.pricing-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.pricing-header {
+    padding: 32px 24px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(44, 53, 57, 0.02);
+}
+
+.pricing-header h3 {
+    font-size: 1.15rem;
+    color: var(--secondary-color);
+    margin-bottom: 16px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+}
+
+.price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.price-val {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.price-unit {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.pricing-body {
+    padding: 28px 24px;
+    flex-grow: 1;
+}
+
+.price-features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.price-features li {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+.check-icon {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.pricing-footer {
+    padding: 24px;
+    background-color: rgba(44, 53, 57, 0.01);
+}
+
+.pricing-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.pricing-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* 精選卡片 (Featured - 結構裝修估算) */
+.pricing-card.featured {
+    border: 2px solid var(--primary-color);
+    position: relative;
+    box-shadow: var(--shadow-md);
+}
+
+.pricing-card.featured:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.featured-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.pricing-card.featured .pricing-header {
+    background-color: rgba(196, 164, 104, 0.05);
+}
+
+.pricing-card.featured .price-val {
+    color: var(--primary-color);
+}
+
+.pricing-card.featured .pricing-btn {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.pricing-card.featured .pricing-btn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.pricing-note {
+    max-width: 900px;
+    margin: 40px auto 0;
+    background-color: var(--bg-card);
+    padding: 20px 28px;
+    border-radius: var(--border-radius-sm);
+    border-left: 4px solid var(--primary-color);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+}
+
+.pricing-note p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* 7. 工程業績表區段 (Portfolio Section) */
+.portfolio-section {
+    background-color: var(--bg-light);
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 -15px 30px rgba(44, 53, 57, 0.04);
+}
+
+.portfolio-table-wrapper {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.portfolio-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.portfolio-table th {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 18px 24px;
+}
+
+.portfolio-table td {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.portfolio-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.portfolio-table tbody tr:nth-child(even) {
+    background-color: rgba(44, 53, 57, 0.015);
+}
+
+.portfolio-table tbody tr:hover {
+    background-color: rgba(196, 164, 104, 0.03);
+}
+
+.project-name {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+/* 標籤徽章 */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.badge-rc {
+    background-color: #e3effa;
+    color: #2b70c9;
+}
+
+.badge-src {
+    background-color: #f7e6ce;
+    color: #d68313;
+}
+
+.status-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #2e7d32;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-done::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #2e7d32;
+}
+
+/* 8. 費用估算小工具區段 (Estimator Section) */
+.estimator-section {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    z-index: 6;
+    box-shadow: 0 -15px 35px rgba(26, 32, 34, 0.12);
+}
+
+/* 裝飾微光線條 */
+.estimator-section::after {
+    content: '';
+    position: absolute;
+    bottom: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196, 164, 104, 0.1) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+}
+
+.estimator-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.estimator-info h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.estimator-info p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.05rem;
+    font-weight: 300;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+.calculator-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tip-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.tip-num {
+    width: 28px;
+    height: 28px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.tip-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* 估算卡片 (Glassmorphism Estimator Card) */
+.estimator-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.estimator-card .card-header {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.estimator-card .card-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.estimator-card .card-body {
+    padding: 30px 24px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.form-group-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.form-group.half {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius-sm);
+    color: #ffffff;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(196, 164, 104, 0.25);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+select.form-control option {
+    background-color: var(--secondary-dark);
+    color: #ffffff;
+}
+
+/* 試算結果面版 */
+.calculation-result {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius-sm);
+    padding: 20px;
+    margin: 28px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.result-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.result-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.result-value {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.calculation-result .divider {
+    height: 1px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 16px 0;
+}
+
+.result-row.total {
+    margin-bottom: 0;
+}
+
+.result-row.total .result-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.result-row.total .result-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.calculator-cta {
+    margin-top: 10px;
+}
+
+/* 9. 常見問題區段 (FAQ Section) */
+.faq-section {
+    background-color: var(--bg-contrast);
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 7;
+    box-shadow: 0 -15px 30px rgba(26, 32, 34, 0.08);
+}
+
+.faq-accordion-group {
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.faq-item:hover {
+    border-color: rgba(196, 164, 104, 0.4);
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 22px 28px;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    cursor: pointer;
+    gap: 16px;
+    transition: var(--transition);
+}
+
+.faq-question:hover {
+    color: var(--primary-color);
+}
+
+.accordion-arrow {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background-color: rgba(253, 252, 247, 0.4);
+}
+
+.faq-answer p {
+    padding: 0 28px 24px;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* FAQ 開啟狀態 */
+.faq-item.active {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+}
+
+.faq-item.active .faq-question {
+    color: var(--primary-color);
+}
+
+.faq-item.active .accordion-arrow {
+    transform: rotate(180deg);
+    color: var(--primary-color);
+}
+
+/* 10. 聯絡資訊區段 (Contact Section) */
+.contact-section {
+    background-color: var(--bg-light);
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 8;
+    box-shadow: 0 -15px 30px rgba(44, 53, 57, 0.04);
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* 電子名片重現 */
+.business-card-container {
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+}
+
+.business-card {
+    width: 100%;
+    max-width: 580px;
+    min-height: 320px;
+    background: linear-gradient(135deg, #eae8e1 0%, #dbd8cd 100%);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(44, 53, 57, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    display: grid;
+    grid-template-columns: 1.2fr 2fr;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 名片光影裝飾 */
+.business-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);
+    pointer-events: none;
+    transform: rotate(-30deg);
+}
+
+.card-inner-glow {
+    position: absolute;
+    right: -10%;
+    bottom: -10%;
+    width: 350px;
+    height: 350px;
+    background-image: url('assets/logo.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.04;
+    pointer-events: none;
+}
+
+.card-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(44, 53, 57, 0.1);
+    padding-right: 16px;
+}
+
+.card-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+    background-color: #ffffff;
+}
+
+.card-company-en {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+.card-subtitle-en {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    color: var(--secondary-light);
+    letter-spacing: 0.2px;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.card-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-company-header {
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 12px;
+}
+
+.card-company-cn {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    letter-spacing: 0.5px;
+}
+
+.card-tax-id {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.card-contact-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    margin: 16px 0 12px;
+    padding-left: 12px;
+}
+
+.card-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 12px;
+}
+
+.card-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--secondary-light);
+}
+
+.card-icon-round {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon-round svg {
+    width: 12px;
+    height: 12px;
+}
+
+.card-detail-item span {
+    font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+    font-weight: 500;
+}
+
+.card-address {
+    font-size: 0.75rem;
+    line-height: 1.3;
+}
+
+/* 聯絡管道 (LINE QR Code section) */
+.contact-channels {
+    display: flex;
+    justify-content: center;
+}
+
+.channel-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.qr-code-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.line-qr-image {
+    width: 130px;
+    height: 130px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 4px;
+    background-color: #ffffff;
+}
+
+.qr-caption {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.channel-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.channel-actions h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.channel-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.action-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn-secondary.half {
+    flex: 1;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+}
+
+/* 11. 頁尾 (Footer) */
+.main-footer {
+    background-color: var(--secondary-color);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 90px 0 0;
+    font-size: 0.9rem;
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 9;
+    box-shadow: 0 -15px 35px rgba(26, 32, 34, 0.15);
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 60px;
+    margin-bottom: 50px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--primary-color);
+}
+
+.footer-company {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.footer-brand-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: justify;
+}
+
+.footer-links h4,
+.footer-contact-info h4 {
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.footer-links h4::after,
+.footer-contact-info h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 35px;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+.footer-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+    padding-left: 4px;
+}
+
+.footer-contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-contact-info p {
+    font-size: 0.85rem;
+}
+
+.footer-contact-info strong {
+    color: #ffffff;
+}
+
+.footer-contact-info a {
+    color: inherit;
+}
+
+.footer-contact-info a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    background-color: var(--secondary-dark);
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.8rem;
+}
+
+.seo-text {
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: 300;
+}
+
+/* 12. 回頂部按鈕 */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   13. 響應式佈局 (Media Queries - RWD)
+   ========================================================================== */
+
+/* 1200px 以下 (桌機與大平板) */
+@media (max-width: 1200px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .footer-container {
+        gap: 40px;
+    }
+}
+
+/* 992px 以下 (中平板) */
+@media (max-width: 992px) {
+    section {
+        padding: 70px 0;
+    }
+    
+    .hero-title {
+        font-size: 2.75rem;
+    }
+    
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .about-card {
+        padding: 30px 24px;
+    }
+    
+    .estimator-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+/* 768px 以下 (小平板與手機) */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+    
+    .main-header {
+        padding: 0;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    /* 漢堡按鈕展開狀態 */
+    .mobile-menu-btn.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .mobile-menu-btn.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .mobile-menu-btn.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    
+    /* 選單展開效果 */
+    .nav-menu {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background-color: #fdfcf7;
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .nav-menu.active {
+        height: 380px;
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+        padding: 30px 24px;
+        gap: 20px;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .nav-link {
+        display: block;
+        padding: 10px 0;
+    }
+    
+    .nav-btn {
+        display: block;
+        margin-top: 10px;
+    }
+    
+    /* 英雄區調整 */
+    .hero-section {
+        min-height: 75vh;
+        padding-top: 120px;
+    }
+    
+    .hero-title {
+        font-size: 2.25rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .hero-ctas {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    /* 業績表轉為卡片 */
+    .portfolio-table-wrapper {
+        border: none;
+        box-shadow: none;
+        background-color: transparent;
+    }
+    
+    .portfolio-table {
+        display: block;
+    }
+    
+    .portfolio-table th {
+        display: none; /* 隱藏表頭 */
+    }
+    
+    .portfolio-table tbody, 
+    .portfolio-table tr, 
+    .portfolio-table td {
+        display: block;
+        width: 100%;
+    }
+    
+    .portfolio-table tr {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        padding: 16px 20px;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .portfolio-table tbody tr:nth-child(even) {
+        background-color: var(--bg-card); /* 取消交錯背景 */
+    }
+    
+    .portfolio-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(44, 53, 57, 0.08);
+        text-align: right;
+    }
+    
+    .portfolio-table td:last-child {
+        border-bottom: none;
+    }
+    
+    .portfolio-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--secondary-light);
+        text-align: left;
+        margin-right: 16px;
+    }
+    
+    .project-name {
+        font-size: 1.05rem;
+        color: var(--primary-color) !important;
+    }
+    
+    /* 聯絡名片調整 */
+    .business-card {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+        gap: 30px;
+    }
+    
+    .card-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(44, 53, 57, 0.1);
+        padding-right: 0;
+        padding-bottom: 24px;
+    }
+    
+    .channel-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 24px;
+    }
+}
+
+/* 480px 以下 (極小手機) */
+@media (max-width: 480px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-group-row {
+        flex-direction: column;
+        gap: 22px;
+    }
+    
+    .action-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .btn-secondary.half {
+        width: 100%;
+    }
+}
