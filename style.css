@@ -122,7 +122,7 @@ section {
 }
 
 .section-desc {
-    max-width: 700px;
+    max-width: 850px;
     margin: 0 auto;
     color: var(--text-light);
     font-size: 1.05rem;
@@ -469,9 +469,108 @@ section {
     text-align: justify;
 }
 
+/* 5.5. 服務委託流程區段 (Workflow Section) */
+.workflow-section {
+    background-color: var(--bg-contrast);
+    border-radius: 40px 40px 0 0;
+    margin-top: -40px;
+    position: relative;
+    z-index: 3.5;
+    box-shadow: 0 -15px 30px rgba(26, 32, 34, 0.04);
+}
+
+.workflow-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.workflow-step-item {
+    flex: 1;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    padding: 35px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    position: relative;
+}
+
+.workflow-step-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(196, 164, 104, 0.3);
+}
+
+.step-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    position: relative;
+}
+
+.step-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.step-number {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    border: 2px solid #ffffff;
+}
+
+.workflow-step-item h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: 12px;
+}
+
+.workflow-step-item p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.step-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    width: 30px;
+    opacity: 0.5;
+}
+
+.step-arrow svg {
+    width: 28px;
+    height: 28px;
+}
+
 /* 6. 服務與報價區段 (Services & Pricing) */
 .services-section {
-    background-color: var(--bg-contrast);
+    background-color: var(--bg-light);
     border-radius: 40px 40px 0 0;
     margin-top: -40px;
     position: relative;
@@ -646,7 +745,7 @@ section {
 
 /* 7. 工程業績表區段 (Portfolio Section) */
 .portfolio-section {
-    background-color: var(--bg-light);
+    background-color: var(--bg-contrast);
     border-radius: 40px 40px 0 0;
     margin-top: -40px;
     position: relative;
@@ -955,7 +1054,7 @@ select.form-control option {
 
 /* 9. 常見問題區段 (FAQ Section) */
 .faq-section {
-    background-color: var(--bg-contrast);
+    background-color: var(--bg-light);
     border-radius: 40px 40px 0 0;
     margin-top: -40px;
     position: relative;
@@ -1043,7 +1142,7 @@ select.form-control option {
 
 /* 10. 聯絡資訊區段 (Contact Section) */
 .contact-section {
-    background-color: var(--bg-light);
+    background-color: var(--bg-contrast);
     border-radius: 40px 40px 0 0;
     margin-top: -40px;
     position: relative;
@@ -1503,6 +1602,22 @@ select.form-control option {
         grid-template-columns: 1fr;
         gap: 40px;
     }
+    
+    /* 服務流程手機版 RWD 直書與箭頭旋轉 */
+    .workflow-steps {
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 40px;
+    }
+    
+    .workflow-step-item {
+        width: 100%;
+    }
+    
+    .step-arrow {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
 }
 
 /* 768px 以下 (小平板與手機) */
@@ -1547,7 +1662,7 @@ select.form-control option {
     }
     
     .nav-menu.active {
-        height: 430px;
+        height: 480px;
     }
     
     .nav-menu ul {
